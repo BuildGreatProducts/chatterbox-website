@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* The Shape Pals palette, as in the app. Fixed, not adaptive: the site is always drawn on Sunny. */
+@theme {
+  --color-sunny: #ffd23f;
+  --color-cobalt: #2340ff;
+  --color-tangerine: #ff5b24;
+  --color-leaf: #12a86b;
+  --color-bubble: #ff8ec7;
+  --color-paper: #ffffff;
+  --color-ink: #121212;
+  --color-hairline: #ebebeb;
+  --color-mist: #d0d0d0;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --animate-hop: hop 1.4s ease-in-out infinite;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes hop {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
   }
 }
 
+/* Unbounded for display, Figtree for everything a grown-up reads. */
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-unbounded), var(--font-figtree), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-sunny);
+  color: var(--color-ink);
+}
+
+[id] {
+  scroll-margin-top: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hop {
+    animation: none;
+  }
 }
