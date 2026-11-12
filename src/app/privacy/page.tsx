@@ -144,6 +144,29 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    id: "links",
+    title: "Chats you share with family",
+    navLabel: "Shared chats",
+    body: (
+      <>
+        <p>
+          You can share one backed-up chat with someone, such as a grandparent, as a private link. Anyone who has the link
+          can open its page on this website and listen, without an account. The page shows the question, the date, your
+          child’s first name and age (unless you turn the name off), their pal, the name you gave the person, and your
+          first name if your sign-in shared it. It never shows your other chats or your account.
+        </p>
+        <p>
+          The person listening can send back a heart, a laugh, a wow or a short note, which only you see. We count how
+          many times each link is played so you can see it in the app. The page sets no cookies and runs no analytics.
+        </p>
+        <p>
+          You can stop a link at any time from the chat in the app, and deleting the chat stops all its links. A stopped
+          link plays nothing. Shared pages are marked so search engines don’t list them.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "sharing",
     title: "Who we share it with",
     body: (

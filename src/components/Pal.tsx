@@ -25,15 +25,23 @@ type PalProps = {
   /** Offsets the hop so a row of pals doesn't move in step. */
   hopDelay?: string;
   className?: string;
+  /** A fixed width in pixels, for places that can't size an SVG with CSS (the link preview image). */
+  width?: number;
 };
 
-export function Pal({ pal, mood = "happy", bodyColor, showsLegs = true, bounces = false, hopDelay, className }: PalProps) {
+export function Pal({ pal, mood = "happy", bodyColor, showsLegs = true, bounces = false, hopDelay, className, width }: PalProps) {
   const fill = bodyColor ?? colors[pal];
   // Mouths are white on Cobalt Bloop, Ink everywhere else.
   const line = pal === "bloop" && !bodyColor ? PAPER : INK;
 
   return (
-    <svg viewBox={`0 0 200 ${showsLegs ? 216 : 190}`} aria-hidden="true" className={className}>
+    <svg
+      viewBox={`0 0 200 ${showsLegs ? 216 : 190}`}
+      width={width}
+      height={width && (width * (showsLegs ? 216 : 190)) / 200}
+      aria-hidden="true"
+      className={className}
+    >
       {showsLegs && (
         <g fill={INK}>
           <rect x="70" y="160" width="12" height="36" rx="6" />

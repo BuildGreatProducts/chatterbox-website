@@ -15,6 +15,8 @@ const figtree = Figtree({
 });
 
 export const metadata: Metadata = {
+  // Link cards (the shared chat's picture) need absolute URLs.
+  metadataBase: new URL("https://getchatterbox.app"),
   title: {
     default: "Chatterbox: one little question a day",
     template: "%s · Chatterbox",

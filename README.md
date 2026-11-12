@@ -1,6 +1,6 @@
 # Chatterbox website
 
-The marketing site for the Chatterbox iPhone app (`../toddler-talk`): a landing page, the privacy policy and the terms of use. Next.js 16 (App Router) with Tailwind CSS 4. Every page is static.
+The marketing site for the Chatterbox iPhone app (`../toddler-talk`): a landing page, the privacy policy, the terms of use, and the page a shared chat opens on. Next.js 16 (App Router) with Tailwind CSS 4. Every page is static except shared chats, which read Convex on each visit.
 
 - Design canvas: https://claude.ai/artifact/JND9yJNgDYtj1Gpz4ks37P
 
@@ -8,8 +8,16 @@ The marketing site for the Chatterbox iPhone app (`../toddler-talk`): a landing 
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
+
+## Environment
+
+Set these in `.env.local`, and in the Vercel project for production:
+
+- `NEXT_PUBLIC_CONVEX_URL`, `NEXT_PUBLIC_CONVEX_SITE_URL`: the Convex deployment shares are read from. Production for getchatterbox.app; the dev deployment locally if you want to test with dev shares.
+- `NEXT_PUBLIC_GIFT_URL`: RevenueCat's Web Purchase Link for a gift year. The gift card under shared chats is hidden until it's set.
 
 ## Layout
 
@@ -18,6 +26,9 @@ npm run dev
 | `src/app/page.tsx` | The landing page |
 | `src/app/privacy/page.tsx` | Privacy policy |
 | `src/app/terms/page.tsx` | Terms of use |
+| `src/app/l/[token]/page.tsx` | A chat a parent shared from the app: player, love sent back, and the app and gift invites |
+| `src/app/l/[token]/opengraph-image.tsx` | The picture on a shared chat's link card in Messages and WhatsApp |
+| `src/lib/shares.ts` | Reads a shared chat from Convex (`shares:view` in `../toddler-talk/convex/shares.ts`) |
 | `src/lib/site.ts` | Company details, contact emails, App Store link and prices, in one place |
 | `src/components/Pal.tsx` | The four Shape Pals, drawn from the app's artwork |
 | `src/components/LegalPage.tsx` | The shared layout for the privacy policy and terms |
