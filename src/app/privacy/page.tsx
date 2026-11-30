@@ -7,21 +7,21 @@ export const metadata: Metadata = {
   description: "How Chatterbox looks after your family’s recordings: kept on your phone, backed up privately, never sold or used to train AI.",
 };
 
-// The services the app uses. Bracketed regions are still to be confirmed with each provider.
+// The services the app uses, and where each keeps the data.
 const processors = [
   { name: "Apple", does: "App Store purchases and Sign in with Apple", gets: "Payment details (we never see them), your Apple sign-in", where: "Worldwide" },
   { name: "Google", does: "Sign in with Google", gets: "Your Google sign-in, if you choose it", where: "Worldwide" },
-  { name: "Clerk", does: "Sign-in accounts", gets: "Email address, name if shared, account id", where: "[United States]" },
+  { name: "Clerk", does: "Sign-in accounts", gets: "Email address, name if shared, account id", where: "United States" },
   {
     name: "Convex",
     does: "Private backup and file storage",
     gets: "Recordings, children’s names and birthdays, question history, settings",
-    where: "[United States]",
+    where: "United States",
   },
-  { name: "RevenueCat", does: "Subscription status", gets: "Account id, purchase history", where: "[United States]" },
+  { name: "RevenueCat", does: "Subscription status", gets: "Account id, purchase history", where: "United States" },
   { name: "PostHog", does: "Product analytics", gets: "Account id, five events, app and iOS version", where: "European Union" },
-  { name: "Stripe", does: "Sells gifts and takes the payment, as Onelink", gets: "The buyer’s payment details and email, the names on the gift", where: "[United States]" },
-  { name: "Resend", does: "Sending a gift’s link to its buyer", gets: "The buyer’s email address, the names on the gift", where: "[United States]" },
+  { name: "Stripe", does: "Sells gifts and takes the payment, as Onelink", gets: "The buyer’s payment details and email, the names on the gift", where: "United States" },
+  { name: "Resend", does: "Sending a gift’s link to its buyer", gets: "The buyer’s email address, the names on the gift", where: "United States" },
 ];
 
 const sections: LegalSection[] = [
@@ -245,7 +245,7 @@ const sections: LegalSection[] = [
           about your children and your sign-in are deleted straight away. This can’t be undone.
         </li>
         <li>
-          <strong>Analytics events</strong> are kept for [RETENTION PERIOD]. Apple, RevenueCat and Stripe keep purchase
+          <strong>Analytics events</strong> are kept for 2 years. Apple, RevenueCat and Stripe keep purchase
           records, and we keep gift records, as the law on tax and accounting requires.
         </li>
       </ul>

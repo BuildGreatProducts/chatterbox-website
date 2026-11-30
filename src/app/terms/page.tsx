@@ -201,7 +201,7 @@ const sections: LegalSection[] = [
     body: (
       <p>
         We may update these terms. We’ll change the date at the top, and if a change matters, we’ll tell you in the app
-        before it applies. These terms are governed by the laws of [England and Wales], and the courts there can hear
+        before it applies. These terms are governed by the laws of England and Wales, and the courts there can hear
         disputes. If you live elsewhere, you keep the protections of your local consumer law and can bring a claim in your
         local courts.
       </p>

@@ -45,8 +45,6 @@ Fonts are Unbounded and Figtree, as in the app, served from this site by `next/f
 ## Before launch
 
 - Fill in the App Store link in `src/lib/site.ts` once the app is on the App Store. Until then the "Get Chatterbox on iPhone" buttons, including the one after claiming a gift, lead nowhere. Update "last updated" there whenever the policies change.
-- In `src/app/privacy/page.tsx`, confirm the data regions for Clerk, Convex and RevenueCat (bracketed in the table) and the analytics retention period.
-- In `src/app/terms/page.tsx`, confirm the governing law, currently `[England and Wales]`.
 - Swap the App Store buttons for Apple's official "Download on the App Store" badge.
 - Have someone qualified review the privacy policy and terms.
 - Once deployed, set `PRIVACY_URL` (and, if you like, `TERMS_URL`) in `../toddler-talk/Config/Base.xcconfig` to the live `/privacy` and `/terms` pages.
