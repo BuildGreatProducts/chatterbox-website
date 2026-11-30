@@ -39,7 +39,7 @@ export function Invites() {
             href={giftUrl}
             className="mt-1 flex h-13 items-center justify-center rounded-full bg-ink text-[17px] font-extrabold text-paper hover:bg-cobalt"
           >
-            Give a year · {plans.yearly.price}
+            Give a year · {plans.yearly.price} + tax
           </a>
         </section>
       )}

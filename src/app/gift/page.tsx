@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const steps = [
-  `You pay once, ${plans.yearly.price}. It doesn’t renew.`,
+  `You pay once: ${plans.yearly.price}, plus any tax where you live. It doesn’t renew.`,
   "You get a link to send them, in a message, an email or a card.",
   "They open it, sign in, and get the app. Their year starts when they claim it.",
 ];

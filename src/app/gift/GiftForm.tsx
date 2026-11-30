@@ -70,7 +70,7 @@ function Pay({ price }: { price: string }) {
       disabled={pending}
       className="mt-1 flex h-14 items-center justify-center rounded-full bg-ink text-[17px] font-extrabold text-paper hover:bg-cobalt disabled:opacity-60"
     >
-      {pending ? "Opening the payment page…" : `Continue to payment · ${price}`}
+      {pending ? "Opening the payment page…" : `Continue to payment · ${price} + tax`}
     </button>
   );
 }
