@@ -16,9 +16,9 @@ export function SiteFooter() {
           <Link href="/terms" className="py-3 underline underline-offset-4 hover:text-sunny">
             Terms of use
           </Link>
-          <a href={`mailto:${site.supportEmail}`} className="py-3 underline underline-offset-4 hover:text-sunny">
-            Contact support
-          </a>
+          <Link href="/support" className="py-3 underline underline-offset-4 hover:text-sunny">
+            Support
+          </Link>
         </nav>
       </div>
       <p className="mx-auto mt-10 max-w-6xl border-t border-paper/20 pt-6 text-sm text-paper/75">

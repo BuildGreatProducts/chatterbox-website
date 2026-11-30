@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-type Current = "home" | "privacy" | "terms";
+type Current = "home" | "privacy" | "terms" | "support";
 
 const homeLinks = [
   { href: "/#how", label: "How it works" },
@@ -12,6 +12,7 @@ const homeLinks = [
 const legalLinks = [
   { href: "/privacy", label: "Privacy", page: "privacy" },
   { href: "/terms", label: "Terms", page: "terms" },
+  { href: "/support", label: "Support", page: "support" },
 ] as const;
 
 export function SiteHeader({ current }: { current: Current }) {

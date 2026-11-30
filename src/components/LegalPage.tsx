@@ -4,8 +4,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Eyebrow } from "@/components/Type";
 import { site } from "@/lib/site";
 
-// The privacy policy and terms share one layout: a Sunny title band with the short version,
-// then the full text beside an "On this page" list.
+// The privacy policy, terms and support page share one layout: a Sunny title band with a summary
+// card, then the full text beside an "On this page" list.
 
 export type LegalSection = {
   id: string;
@@ -24,14 +24,19 @@ export function LegalPage({
   eyebrow,
   title,
   pal,
+  lead,
+  summaryTitle = "The short version",
   shortVersion,
   sections,
 }: {
-  page: "privacy" | "terms";
+  page: "privacy" | "terms" | "support";
   eyebrow: string;
   title: string;
   pal: PalName;
-  shortVersion: string[];
+  /** The line under the title. The legal pages say when they were last updated. */
+  lead?: React.ReactNode;
+  summaryTitle?: string;
+  shortVersion: React.ReactNode[];
   sections: LegalSection[];
 }) {
   return (
@@ -45,17 +50,17 @@ export function LegalPage({
               <h1 className="max-w-[14em] font-display text-[clamp(38px,5vw,68px)] leading-[1.04] font-extrabold tracking-[-0.035em]">
                 {title}
               </h1>
-              <p className="font-bold">Last updated {site.legalUpdated}</p>
+              <p className="font-bold">{lead ?? `Last updated ${site.legalUpdated}`}</p>
             </div>
             <Pal pal={pal} className="w-[150px] flex-none" />
           </div>
           <div className="mx-auto mt-10 flex max-w-6xl flex-col gap-5 rounded-[32px] bg-paper p-[clamp(24px,3vw,40px)]">
-            <h2 className="font-display text-2xl font-bold tracking-tight">The short version</h2>
+            <h2 className="font-display text-2xl font-bold tracking-tight">{summaryTitle}</h2>
             <ul className="grid gap-x-10 gap-y-4 md:grid-cols-2">
               {shortVersion.map((point, index) => (
-                <li key={point} className="flex gap-3.5 text-[17px] leading-normal">
+                <li key={index} className="flex gap-3.5 text-[17px] leading-normal [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-2">
                   <span aria-hidden="true" className={`mt-1.5 size-3.5 flex-none rounded-full ${bulletColors[index % bulletColors.length]}`} />
-                  {point}
+                  <span>{point}</span>
                 </li>
               ))}
             </ul>
