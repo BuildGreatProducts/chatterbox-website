@@ -1,25 +1,18 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { cloneElement, Fragment, isValidElement, type ReactElement, type ReactNode } from "react";
 import { Pal } from "@/components/Pal";
+import { inline, ogFonts, ogSize } from "@/lib/og";
 import { childLine, sharedChat } from "@/lib/shares";
 
 // The picture on the link card in Messages and WhatsApp (6.3): the child's pal and who answered.
 // The question itself goes in the card's caption, from the page's description.
 
 export const alt = "A Shape Pal, and a question a child answered on Chatterbox";
-export const size = { width: 1200, height: 630 };
+export const size = ogSize;
 export const contentType = "image/png";
-
-const fonts = Promise.all([
-  readFile(join(process.cwd(), "assets/fonts/unbounded-latin-800-normal.woff")),
-  readFile(join(process.cwd(), "assets/fonts/figtree-latin-700-normal.woff")),
-]);
 
 export default async function Image({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
-  const [chat, [unbounded, figtree]] = await Promise.all([sharedChat(token), fonts]);
+  const [chat, fonts] = await Promise.all([sharedChat(token), ogFonts()]);
   const seconds = chat ? Math.max(1, Math.round(chat.durationMs / 1000)) : 0;
 
   return new ImageResponse(
@@ -42,26 +35,7 @@ export default async function Image({ params }: { params: Promise<{ token: strin
         <div style={{ position: "absolute", top: 44, right: 56, fontFamily: "Unbounded", fontSize: 30 }}>chatterbox</div>
       </div>
     ),
-    {
-      ...size,
-      fonts: [
-        { name: "Unbounded", data: unbounded, weight: 800, style: "normal" },
-        { name: "Figtree", data: figtree, weight: 700, style: "normal" },
-      ],
-    },
+    { ...size, fonts },
   );
 }
 
-/**
- * The image renderer only understands plain SVG elements, so the site's Pal component (built from
- * smaller components) is unrolled into them first. The drawing stays in one place.
- */
-function inline(node: ReactNode): ReactNode {
-  if (Array.isArray(node)) return node.map(inline);
-  if (!isValidElement(node)) return node;
-  const { props } = node as ReactElement<{ children?: ReactNode }>;
-  const type: unknown = node.type;
-  if (typeof type === "function") return inline((type as (props: unknown) => ReactNode)(props));
-  if (type === Fragment) return inline(props.children);
-  return cloneElement(node, undefined, inline(props.children));
-}

@@ -83,6 +83,24 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    id: "gifts",
+    title: "Gifts",
+    body: (
+      <>
+        <p>
+          A gift is one payment, on this website, for a year of Chatterbox Plus for someone else. It doesn’t renew and
+          nobody is charged again. The year starts when they claim it, by signing in on the gift’s page, and it belongs
+          to the account they claim it with. A gift can be claimed once, and doesn’t expire before it’s claimed. If
+          someone claims more than one, the years follow on from each other.
+        </p>
+        <p>
+          If it hasn’t been claimed, email {site.supportEmail} for a refund, and the gift will no longer work. Gifts
+          can’t be exchanged for cash. Whoever claims a gift agrees to these terms when they use Chatterbox.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "recordings",
     title: "Your recordings",
     body: (

@@ -51,6 +51,3 @@ export function appStoreFromShare(): string {
   url.searchParams.set("mt", "8");
   return url.toString();
 }
-
-/** RevenueCat's Web Purchase Link for a gift year. The gift card is hidden until it's set. */
-export const giftUrl = process.env.NEXT_PUBLIC_GIFT_URL || null;

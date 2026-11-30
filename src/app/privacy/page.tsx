@@ -20,6 +20,8 @@ const processors = [
   },
   { name: "RevenueCat", does: "Subscription status", gets: "Account id, purchase history", where: "[United States]" },
   { name: "PostHog", does: "Product analytics", gets: "Account id, five events, app and iOS version", where: "European Union" },
+  { name: "Stripe", does: "Payments for gifts", gets: "The buyer’s payment details and email, the names on the gift", where: "[United States]" },
+  { name: "Resend", does: "Sending a gift’s link to its buyer", gets: "The buyer’s email address, the names on the gift", where: "[United States]" },
 ];
 
 const sections: LegalSection[] = [
@@ -167,6 +169,26 @@ const sections: LegalSection[] = [
     ),
   },
   {
+    id: "gifts",
+    title: "Gifts",
+    body: (
+      <>
+        <p>
+          You can buy someone a year of Chatterbox on this website. When you do, we keep the names you give for who it’s
+          for and who it’s from, your note, the amount paid and the email address you gave Stripe, so we can send you the
+          gift’s link and help if something goes wrong. Stripe takes the payment; we never see your card details.
+        </p>
+        <p>
+          The person you send it to claims it by signing in on the gift’s page with Apple or Google, the same way as in
+          the app. We then record which account claimed it, and tell RevenueCat to give that account a year. Anyone with
+          the link can see the names and note on the gift’s page, so only send it to the person it’s for. Signing in there
+          sets Clerk’s sign-in cookies, which it needs to work, and nothing else. Gift pages are marked so search engines
+          don’t list them.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "sharing",
     title: "Who we share it with",
     body: (
@@ -221,8 +243,8 @@ const sections: LegalSection[] = [
           about your children and your sign-in are deleted straight away. This can’t be undone.
         </li>
         <li>
-          <strong>Analytics events</strong> are kept for [RETENTION PERIOD]. Apple and RevenueCat keep purchase records
-          as the law on tax and accounting requires.
+          <strong>Analytics events</strong> are kept for [RETENTION PERIOD]. Apple, RevenueCat and Stripe keep purchase
+          records, and we keep gift records, as the law on tax and accounting requires.
         </li>
       </ul>
     ),

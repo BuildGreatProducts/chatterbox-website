@@ -1,5 +1,6 @@
 import { Pal } from "@/components/Pal";
-import { appStoreFromShare, giftUrl } from "@/lib/shares";
+import { giftUrl } from "@/lib/gifts";
+import { appStoreFromShare } from "@/lib/shares";
 import { plans } from "@/lib/site";
 
 /** The two invites under a shared chat (6.5): for parents among the listeners, and for gift-givers. */
