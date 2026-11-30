@@ -98,7 +98,11 @@ function ClaimSteps({ code, initial }: { code: string; initial: GiftPreview }) {
   const claim = useMutation(anyApi.gifts.claim);
   const [claiming, setClaiming] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const account = user?.primaryEmailAddress?.emailAddress ?? user?.fullName ?? "your account";
+  const email = user?.primaryEmailAddress?.emailAddress;
+  // Sign in with Apple can hide the person's email, leaving only Apple's relay address
+  // (khpzfd7m84@privaterelay.appleid.com), which they've never seen and wouldn't recognise.
+  const viaApple = email?.toLowerCase().endsWith("@privaterelay.appleid.com") ?? false;
+  const account = viaApple ? "your Apple account" : (email ?? user?.fullName ?? "your account");
 
   function signIn() {
     const back = window.location.href;
@@ -123,7 +127,7 @@ function ClaimSteps({ code, initial }: { code: string; initial: GiftPreview }) {
 
   const switchAccount = isSignedIn && (
     <p className="text-center text-sm">
-      Signed in as <strong className="font-extrabold break-all">{account}</strong>.{" "}
+      Signed in {viaApple ? "with" : "as"} <strong className="font-extrabold break-all">{account}</strong>.{" "}
       <button type="button" onClick={() => clerk.signOut()} className="font-extrabold underline">
         Use another account
       </button>
@@ -135,7 +139,7 @@ function ClaimSteps({ code, initial }: { code: string; initial: GiftPreview }) {
   }
 
   if (gift.status === "claimed" && gift.mine) {
-    return <Claimed gift={gift} account={account} />;
+    return <Claimed gift={gift} account={account} viaApple={viaApple} />;
   }
 
   if (gift.status === "claimed") {
@@ -175,7 +179,7 @@ function ClaimSteps({ code, initial }: { code: string; initial: GiftPreview }) {
   );
 }
 
-function Claimed({ gift, account }: { gift: GiftPreview; account: string }) {
+function Claimed({ gift, account, viaApple }: { gift: GiftPreview; account: string; viaApple: boolean }) {
   const until = gift.until
     ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(gift.until)
     : null;
@@ -194,7 +198,9 @@ function Claimed({ gift, account }: { gift: GiftPreview; account: string }) {
       <section className="flex flex-col gap-3 rounded-[36px] bg-paper px-5.5 pt-5.5 pb-5">
         <h2 className="font-display text-[22px] leading-[1.12] font-extrabold tracking-tight">Now get the app</h2>
         <p>
-          Install Chatterbox on your iPhone and sign in with the same account, {account}. Your year will be waiting.
+          Install Chatterbox on your iPhone and{" "}
+          {viaApple ? "sign in with Apple, the same way you did here" : `sign in with the same account, ${account}`}. Your
+          year will be waiting.
           Already have it? Open it and sign in.
         </p>
         <a
