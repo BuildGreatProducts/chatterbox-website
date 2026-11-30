@@ -94,7 +94,9 @@ const sections: LegalSection[] = [
           someone claims more than one, the years follow on from each other.
         </p>
         <p>
-          If it hasn’t been claimed, email {site.supportEmail} for a refund, and the gift will no longer work. Gifts
+          Gifts are sold through Onelink, Stripe’s payments service, which is the seller named on your receipt and
+          handles any tax that applies. If a gift hasn’t been claimed, email {site.supportEmail} for a refund. Onelink
+          may also refund a payment itself. A gift that’s refunded before it’s claimed will no longer work. Gifts
           can’t be exchanged for cash. Whoever claims a gift agrees to these terms when they use Chatterbox.
         </p>
       </>

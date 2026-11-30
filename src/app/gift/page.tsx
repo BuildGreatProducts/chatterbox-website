@@ -53,8 +53,12 @@ export default function GiftPage() {
       </section>
 
       <p className="px-4 text-center text-sm">
-        Chatterbox is for iPhone, so check they have one. Payments are taken by Stripe. Changed your mind before it’s
-        claimed? Email {site.supportEmail} for a refund.
+        Chatterbox is for iPhone, so check they have one. Gifts are sold through Onelink, Stripe’s payments service,
+        which takes your payment and sends your receipt. Changed your mind before it’s claimed? Email{" "}
+        <a href={`mailto:${site.supportEmail}`} className="font-bold underline">
+          {site.supportEmail}
+        </a>{" "}
+        for a refund.
       </p>
     </main>
   );

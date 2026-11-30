@@ -1,4 +1,5 @@
-// Details the site repeats in several places. The bracketed values are still to be filled in.
+// Details the site repeats in several places. The App Store link is still to be filled in, once the
+// app is on the App Store.
 
 export const site = {
   name: "Chatterbox",
@@ -6,12 +7,12 @@ export const site = {
   description:
     "One little question a day for your 2 to 6 year old. Ask it, record their answer, and keep their voice as they grow up.",
   appStoreUrl: "https://apps.apple.com/app/[APP-ID]",
-  supportEmail: "[SUPPORT EMAIL]",
-  privacyEmail: "[PRIVACY EMAIL]",
-  companyName: "[COMPANY NAME]",
-  companyAddress: "[REGISTERED ADDRESS]",
+  supportEmail: "help@buildgreatproducts.com",
+  privacyEmail: "help@buildgreatproducts.com",
+  companyName: "Telescope Ltd",
+  companyAddress: "12 New Road, Romsey, SO51 7LN",
   /** Shown as "Last updated" on the privacy policy and terms. */
-  legalUpdated: "[DATE]",
+  legalUpdated: "30 November 2026",
   copyrightYear: 2026,
 } as const;
 

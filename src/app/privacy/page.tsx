@@ -20,7 +20,7 @@ const processors = [
   },
   { name: "RevenueCat", does: "Subscription status", gets: "Account id, purchase history", where: "[United States]" },
   { name: "PostHog", does: "Product analytics", gets: "Account id, five events, app and iOS version", where: "European Union" },
-  { name: "Stripe", does: "Payments for gifts", gets: "The buyer’s payment details and email, the names on the gift", where: "[United States]" },
+  { name: "Stripe", does: "Sells gifts and takes the payment, as Onelink", gets: "The buyer’s payment details and email, the names on the gift", where: "[United States]" },
   { name: "Resend", does: "Sending a gift’s link to its buyer", gets: "The buyer’s email address, the names on the gift", where: "[United States]" },
 ];
 
@@ -176,7 +176,9 @@ const sections: LegalSection[] = [
         <p>
           You can buy someone a year of Chatterbox on this website. When you do, we keep the names you give for who it’s
           for and who it’s from, your note, the amount paid and the email address you gave Stripe, so we can send you the
-          gift’s link and help if something goes wrong. Stripe takes the payment; we never see your card details.
+          gift’s link and help if something goes wrong. The gift is sold through Onelink, Stripe’s payments service, which
+          is the seller on your receipt. It takes the payment, works out any tax and handles your payment details under
+          Stripe’s own privacy policy; we never see your card details.
         </p>
         <p>
           The person you send it to claims it by signing in on the gift’s page with Apple or Google, the same way as in
