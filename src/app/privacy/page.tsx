@@ -176,7 +176,10 @@ const sections: LegalSection[] = [
         <p>
           You can buy someone a year of Chatterbox on this website. When you do, we keep the names you give for who it’s
           for and who it’s from, your note, the amount paid and the email address you gave Stripe, so we can send you the
-          gift’s link and help if something goes wrong. The gift is sold through Onelink, Stripe’s payments service, which
+          gift’s link and help if something goes wrong. If the link that brought you to the gift page had a label saying
+          where it came from, such as a newsletter’s name, or you used a discount code, we keep that with the gift too,
+          so we know which of them people use. The label is read from the link and isn’t stored on your device. The gift
+          is sold through Onelink, Stripe’s payments service, which
           is the seller on your receipt. It takes the payment, works out any tax and handles your payment details under
           Stripe’s own privacy policy; we never see your card details.
         </p>

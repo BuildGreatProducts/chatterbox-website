@@ -44,6 +44,22 @@ body {
   scroll-margin-top: 24px;
 }
 
+/* Printing is for a gift's card (/g/<code>/card): white paper, with the card's own colours kept. */
+@page {
+  margin: 12mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+}
+
+.print-colours {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

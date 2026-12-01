@@ -32,6 +32,7 @@ Set these in `.env.local`, and in the Vercel project for production:
 | `src/app/gift/page.tsx` | Buying a year as a gift: who it's for and from, then Stripe Checkout |
 | `src/app/gift/thanks/page.tsx` | Where Stripe returns the buyer: the gift's link to send |
 | `src/app/g/[code]/page.tsx` | A gift's link: sign in (Clerk) and claim the year. `src/app/g/page.tsx` takes a code typed from a card |
+| `src/app/g/[code]/card/page.tsx` | A gift's card to print: the names, the note, the code and a QR code of the link. Only the card prints |
 | `src/app/pals.png/route.tsx` | The four pals as a picture, for Clerk's sign-in box. `pals-on-bubble.png` is the one the gift email carries |
 | `src/lib/gifts.ts` | Reads gifts from Convex (`../toddler-talk/convex/gifts.ts`) |
 | `src/lib/shares.ts` | Reads a shared chat from Convex (`shares:view` in `../toddler-talk/convex/shares.ts`) |

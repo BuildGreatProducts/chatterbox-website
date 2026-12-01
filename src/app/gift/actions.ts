@@ -23,6 +23,8 @@ export async function startCheckout(_previous: CheckoutState, form: FormData): P
       toName: values.toName,
       fromName: values.fromName,
       message: values.message || undefined,
+      // The label on the link they followed, /gift?ref=<label>, so we know which links sell gifts.
+      channel: String(form.get("channel") ?? "") || undefined,
     }));
   } catch (error) {
     const message = error instanceof ConvexError && typeof error.data === "string" ? error.data : null;

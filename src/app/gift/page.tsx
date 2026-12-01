@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const steps = [
   `You pay once: ${plans.yearly.price}, plus any tax where you live. It doesn’t renew.`,
-  "You get a link to send them, in a message, an email or a card.",
+  "You get a link to send them, in a message or an email, and a card you can print.",
   "They open it, sign in, and get the app. Their year starts when they claim it.",
 ];
 
@@ -53,12 +53,12 @@ export default function GiftPage() {
       </section>
 
       <p className="px-4 text-center text-sm">
-        Chatterbox is for iPhone, so check they have one. Gifts are sold through Onelink, Stripe’s payments service,
-        which takes your payment and sends your receipt. Changed your mind before it’s claimed? Email{" "}
+        Gifts are sold through Onelink, Stripe’s payments service, which takes your payment and sends your receipt. For
+        a refund, email{" "}
         <a href={`mailto:${site.supportEmail}`} className="font-bold underline">
           {site.supportEmail}
-        </a>{" "}
-        for a refund.
+        </a>
+        .
       </p>
     </main>
   );

@@ -57,9 +57,16 @@ export function GiftReady({ gift }: { gift: BoughtGift }) {
             {copied ? "Copied" : "Copy link"}
           </button>
         </div>
+        <a
+          href={`/g/${gift.code}/card`}
+          target="_blank"
+          className="flex h-13 items-center justify-center rounded-full border-2 border-ink font-extrabold hover:bg-sunny"
+        >
+          Print a card to give
+        </a>
         <p className="text-sm">
-          Writing it in a card? The code is <strong className="font-extrabold whitespace-nowrap">{gift.code}</strong>,
-          at getchatterbox.app/g.
+          Writing it in a card of your own? The code is{" "}
+          <strong className="font-extrabold whitespace-nowrap">{gift.code}</strong>, at getchatterbox.app/g.
         </p>
         {gift.claimed && <p className="font-bold text-leaf">{gift.toName} has claimed it already.</p>}
       </section>

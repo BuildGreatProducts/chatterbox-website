@@ -36,7 +36,7 @@ export function Invites() {
           </div>
           <p>A year of questions for a family with little ones. You’ll get a link to send them, and it starts when they open it.</p>
           <a
-            href={giftUrl}
+            href={`${giftUrl}?ref=share`}
             className="mt-1 flex h-13 items-center justify-center rounded-full bg-ink text-[17px] font-extrabold text-paper hover:bg-cobalt"
           >
             Give a year · {plans.yearly.price} + tax
